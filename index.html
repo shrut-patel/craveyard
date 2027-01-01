@@ -96,7 +96,7 @@ button{transition:transform .18s,box-shadow .25s}button:active{transform:scale(.
 .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px;overflow:visible;padding:4px 0}
 .cats button{display:flex;flex-direction:column;align-items:center;gap:6px;line-height:1.2;min-width:0}
 .cats i{width:60px;height:60px;border-radius:18px;margin:0;transition:none}
-.place{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.place{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:-2px;opacity:calc(1 - var(--gone,0));transform:translateY(calc(var(--gone,0)*12px)) scale(calc(1 - var(--gone,0)*.08));transform-origin:50% 100%}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .brand b{display:block;font-size:1.35rem;line-height:1.15;letter-spacing:-.02em;background:linear-gradient(100deg,#4a2be8,#b02ee8);background-clip:text;-webkit-background-clip:text;color:transparent}
 .brand small{display:block;color:var(--mute);line-height:1.3}
@@ -145,8 +145,8 @@ input[type=search]:hover{border-color:var(--p);box-shadow:0 6px 18px #4a2be825}
 .sheet p{color:var(--mute);margin:10px 0 0}
 @keyframes slide{from{transform:translateY(100%)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:4;background:#fff;margin:-16px -20px 8px;padding:14px 20px 10px;box-shadow:0 6px 14px #1d114510}
-.search{display:flex;align-items:center;gap:10px;margin-top:10px;padding:2px 8px 2px 16px;border-radius:14px;border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#4a2be8,#ff6fa5,#ffd95a,#4a2be8) border-box;background-size:200% 100%;animation:flow 4s linear infinite;box-shadow:0 8px 22px #4a2be825;transition:transform .25s}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:4;background:#fff;margin:0 -20px 8px;padding:10px 20px;box-shadow:0 6px 14px #1d114510}
+.search{display:flex;align-items:center;gap:10px;padding:2px 8px 2px 16px;border-radius:14px;border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#4a2be8,#ff6fa5,#ffd95a,#4a2be8) border-box;background-size:200% 100%;animation:flow 4s linear infinite;box-shadow:0 8px 22px #4a2be825;transition:transform .25s}
 .search:focus-within{transform:scale(1.02);box-shadow:0 12px 28px #4a2be850}
 .search input,.search input:hover{border:0;outline:0;box-shadow:none;background:none;margin:0}
 .cats button i{background:linear-gradient(145deg,#fff,var(--tint));box-shadow:0 8px 16px #4a2be825}
@@ -176,7 +176,7 @@ a.walink{background:#0b7a55;animation:none}
 .upibox button{background:var(--p);color:#fff;border-radius:10px;padding:8px 18px;font-weight:700}
 .pic{position:relative;isolation:isolate}
 .pic img{position:absolute;inset:0;width:100%;height:100%;padding:7%;object-fit:contain;mix-blend-mode:multiply}
-html{scroll-padding:150px 0 72px}
+html{scroll-padding:92px 0 72px}
 .floatcart{position:fixed;z-index:4;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 14px #1d114512;padding:7px 20px calc(7px + env(safe-area-inset-bottom,0px))}
 .floatcart div{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:390px;margin:auto}
 .floatcart span{color:var(--mute);font-size:.85rem}
@@ -508,7 +508,7 @@ function movieNight(cv) {
 }
 const V = {
  welcome: () => `<div class="hello"><canvas class="art" role="img" aria-label="A student on a beanbag watching a movie, eating chips and sipping a cold drink, until Boo jumps out"></canvas><div class="sheet"><h1>Where cravings go die.</h1><p>Snacks and cold drinks at your room, all night.</p><button class="btn" data-go="home">Get Started</button></div></div>`,
- home: () => `<div class="top"><div class="place"><div class="brand"><span class="logo" aria-hidden="true">${BOO}</span><div><b>${STORE}</b><small>📍 IIIT Hostels, IIIT Campus</small></div></div>${cartButton()}</div><label class="search"><span>🔍</span>${input("search", "Search your cravings", 'type="search"')}</label></div>
+ home: () => `<div class="place"><div class="brand"><span class="logo" aria-hidden="true">${BOO}</span><div><b>${STORE}</b><small>📍 IIIT Hostels, IIIT Campus</small></div></div>${cartButton()}</div><div class="top"><label class="search"><span>🔍</span>${input("search", "Search your cravings", 'type="search"')}</label></div>
   <h2>Categories</h2><div class="cats">${catButtons()}</div>
   <div class="banner">${BOO}<span>Late night offer</span><b>Free delivery</b><span>Straight to your room</span><i>🍜</i><i>🥤</i><i>🍫</i></div><div class="ticker"><div>${"⚡ Midnight snacks 🍟 Chilled cans 🚀 Room delivery 🌙 Open all night ".repeat(2)}</div></div><h2>Hot Deals <span class="fire">🔥</span></h2><div id="grid">${grid(shown())}</div><p class="credit">Photos: <a href="images/CREDITS.txt" target="_blank" rel="noopener">Open Food Facts contributors, CC BY-SA</a></p>${floatCart()}`,
  cart: () => head("My Cart") + (inCart().length ? inCart().map(id => { const i = item(id); return `<div class="row"><span class="pic">${pic(i)}</span><div>${i[2]}<br>${priceTag(id)}<span class="step"><button data-dec="${id}" aria-label="Remove one">−</button>${cart[id]}<button data-add="${id}" aria-label="Add one">+</button></span></div></div>`; }).join("") + sum() + '<button class="btn" data-go="checkout">Go To Checkout</button>' : "<p>Your cart is empty.</p>"),
@@ -548,6 +548,10 @@ function render() {
   if (changed && view === "done") confetti();
   lastView = view;
 }
+// fade the brand row out as it scrolls away, leaving only the search bar
+const fadeBrand = () => document.documentElement.style.setProperty("--gone", Math.min(Math.max(scrollY, 0) / 50, 1));
+addEventListener("scroll", fadeBrand, { passive: true });
+
 // bring search results up under the sticky header; the extra height lets a short list reach it
 function showResults() {
   const g = $("grid");
