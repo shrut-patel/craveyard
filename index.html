@@ -169,7 +169,9 @@ a.walink{background:#0b7a55;animation:none}
 .upibox{margin-top:12px;padding:16px;border:2px dashed var(--p);border-radius:16px;background:var(--soft);text-align:center}
 .upibox .id{display:block;margin:6px 0 10px;font-size:1.15rem;user-select:all;overflow-wrap:anywhere}
 .upibox button{background:var(--p);color:#fff;border-radius:10px;padding:8px 18px;font-weight:700}
-.card .pic{position:relative}
+.pic{position:relative;isolation:isolate}
+.pic img{position:absolute;inset:0;width:100%;height:100%;padding:7%;object-fit:contain;mix-blend-mode:multiply}
+.credit{margin:28px 0 0;text-align:center;font-size:.75rem;color:var(--mute)}.credit a{color:inherit}
 .card.sold{background:#f7f7f9}
 .card.sold .pic{background:#ececf1;color:#0006;filter:grayscale(1)}
 .card.sold .pic em{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:5px 10px;border-radius:8px;background:#25252b;color:#fff;font:700 .75rem 'Plus Jakarta Sans',sans-serif;white-space:nowrap}
@@ -238,7 +240,16 @@ const qty = id => { const q = cart[id] || 0, left = stock[id];
   return `<span class="step"><button data-dec="${id}" aria-label="Remove one">−</button>${q}<button data-add="${id}" aria-label="Add one" ${q >= left ? "disabled" : ""}>+</button></span>`; };
 // our price, with the MRP crossed out beside it when it is higher
 const priceTag = id => { const i = item(id); const n = cart[id] || 1; return `<span class="price"><b>₹${i[3] * n}</b>${i[5] > i[3] ? `<s aria-label="MRP ₹${i[5] * n}">₹${i[5] * n}</s>` : ""}</span>`; };
-const card = i => `<div class="card ${cart[i[0]] ? "picked" : ""} ${stock[i[0]] ? "" : "sold"}" data-id="${i[0]}"><div class="pic">${i[1]}${stock[i[0]] ? "" : "<em>SOLD OUT</em>"}</div><div class="name">${i[2]}</div><small>${stock[i[0]] ? stock[i[0]] + " left" : "Back soon"}</small><div class="buy">${priceTag(i[0])}${qty(i[0])}</div></div>`;
+// photos live in images/<product ID>.jpg; a product without one shows its emoji
+const noPhoto = new Set();
+const pic = i => noPhoto.has(i[0]) ? i[1] : `<img src="images/${encodeURIComponent(i[0])}.jpg" alt="" data-photo="${i[0]}">`;
+document.addEventListener("error", e => {
+  const id = e.target.dataset?.photo;
+  if (!id) return;
+  noPhoto.add(id);
+  e.target.replaceWith(item(id)?.[1] || "");
+}, true);
+const card = i => `<div class="card ${cart[i[0]] ? "picked" : ""} ${stock[i[0]] ? "" : "sold"}" data-id="${i[0]}"><div class="pic">${pic(i)}${stock[i[0]] ? "" : "<em>SOLD OUT</em>"}</div><div class="name">${i[2]}</div><small>${stock[i[0]] ? stock[i[0]] + " left" : "Back soon"}</small><div class="buy">${priceTag(i[0])}${qty(i[0])}</div></div>`;
 const grid = list => list.length ? `<div class="grid">${list.map(card).join("")}</div>` : "<p>Nothing here yet.</p>";
 const shown = () => ITEMS.filter(i => (cat === "All" || CAT[i[0]] === cat) && i[2].toLowerCase().includes(query.toLowerCase()));
 const input = (id, label, extra = "") => `<input id="${id}" placeholder="${label}" aria-label="${label}" value="${(form[id] || "").replace(/"/g, "&quot;")}" ${extra}>`;
@@ -457,8 +468,8 @@ const V = {
  welcome: () => `<div class="hello"><canvas class="art" role="img" aria-label="A student on a beanbag watching a movie, eating chips and sipping a cold drink, until Boo jumps out"></canvas><div class="sheet"><h1>Where cravings go die.</h1><p>Snacks and cold drinks at your room, all night.</p><button class="btn" data-go="home">Get Started</button></div></div>`,
  home: () => `<div class="top"><div><small>📍 Location</small><br><b>IIIT Hostels, IIIT Campus</b></div>${cartButton()}</div><label class="search"><span>🔍</span>${input("search", "Search your cravings", 'type="search"')}</label>
   <h2>Categories</h2><div class="cats">${catButtons()}</div>
-  <div class="banner">${BOO}<span>Late night offer</span><b>Free delivery</b><span>Straight to your room</span><i>🍜</i><i>🥤</i><i>🍫</i></div><div class="ticker"><div>${"⚡ Midnight snacks 🍟 Chilled cans 🚀 Room delivery 🌙 Open all night ".repeat(2)}</div></div><h2>Hot Deals <span class="fire">🔥</span></h2><div id="grid">${grid(shown())}</div>`,
- cart: () => head("My Cart") + (inCart().length ? inCart().map(id => { const i = item(id); return `<div class="row"><span class="pic">${i[1]}</span><div>${i[2]}<br>${priceTag(id)}<span class="step"><button data-dec="${id}" aria-label="Remove one">−</button>${cart[id]}<button data-add="${id}" aria-label="Add one">+</button></span></div></div>`; }).join("") + sum() + '<button class="btn" data-go="checkout">Go To Checkout</button>' : "<p>Your cart is empty.</p>"),
+  <div class="banner">${BOO}<span>Late night offer</span><b>Free delivery</b><span>Straight to your room</span><i>🍜</i><i>🥤</i><i>🍫</i></div><div class="ticker"><div>${"⚡ Midnight snacks 🍟 Chilled cans 🚀 Room delivery 🌙 Open all night ".repeat(2)}</div></div><h2>Hot Deals <span class="fire">🔥</span></h2><div id="grid">${grid(shown())}</div><p class="credit">Photos: <a href="images/CREDITS.txt" target="_blank" rel="noopener">Open Food Facts contributors, CC BY-SA</a></p>`,
+ cart: () => head("My Cart") + (inCart().length ? inCart().map(id => { const i = item(id); return `<div class="row"><span class="pic">${pic(i)}</span><div>${i[2]}<br>${priceTag(id)}<span class="step"><button data-dec="${id}" aria-label="Remove one">−</button>${cart[id]}<button data-add="${id}" aria-label="Add one">+</button></span></div></div>`; }).join("") + sum() + '<button class="btn" data-go="checkout">Go To Checkout</button>' : "<p>Your cart is empty.</p>"),
  checkout: () => `${head("Checkout")}<h2>Delivery Address</h2>${input("name", "Your name")}${input("room", "Hostel and room number")}${input("phone", "10-digit phone", 'inputmode="numeric" maxlength="10"')}
   <h2>Payment Method: UPI (any app)</h2>${payBlock()}${input("utr", "12-digit UTR (enter after paying)", 'inputmode="numeric" maxlength="12"')}<h2>Order Summary</h2>${sum()}<p role="status" style="color:var(--p)">${msg}</p><button class="btn" data-act="place">Place Order</button>`,
  done: () => `<div class="full"><div style="font-size:5rem">✅</div><h2>Congratulations!</h2><p>Order received. We will deliver once your payment is verified.</p>${waButton()}<button class="btn" data-go="home">Order more</button></div>`

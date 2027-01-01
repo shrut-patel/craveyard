@@ -1,0 +1,20 @@
+Product photos
+
+Photos by Open Food Facts contributors (https://openfoodfacts.org), licensed under
+Creative Commons Attribution-ShareAlike 3.0: https://creativecommons.org/licenses/by-sa/3.0/
+Changes made: backgrounds removed and images cropped. The edited photos are shared under the same licence.
+Brand names and pack designs belong to their owners.
+
+coke.jpg: https://world.openfoodfacts.org/product/8901764011252
+thums.jpg: https://world.openfoodfacts.org/product/8901764041112
+sprite.jpg: https://world.openfoodfacts.org/product/8901764031250
+frooti.jpg: https://world.openfoodfacts.org/product/8902579000370
+redbull.jpg: https://world.openfoodfacts.org/product/9002490205973
+lays.jpg: https://world.openfoodfacts.org/product/8901491001069
+kurkure.jpg: https://world.openfoodfacts.org/product/8901491001168
+maggi.jpg: https://world.openfoodfacts.org/product/8901058844757
+oreo.jpg: https://world.openfoodfacts.org/product/6111031005576
+dairy.jpg: https://world.openfoodfacts.org/product/7622202329494
+sevenup.jpg: https://world.openfoodfacts.org/product/4803925033124
+kitkat.jpg: https://world.openfoodfacts.org/product/8901058904741
+popcorn.jpg: https://world.openfoodfacts.org/product/8901512540201
