@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Craveyard</title>
+<meta name="claude:search" content="A demo night-time snack and drink shopping web app in a clean white and indigo mobile style. Browse, save, add to cart, check out and pay by UPI. A quick commerce mini store.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:light;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--p:#4a2be8;--tint:#dde1ff;--soft:#edf0ff;--ink:#25252b;--mute:#77777f;--line:#e4e4e8}
+*{box-sizing:inherit}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.45 'Plus Jakarta Sans',system-ui,sans-serif}
+main{max-width:430px;margin:auto;padding:16px 20px 40px}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;padding:0}
+h2{font-size:1.1rem;margin:22px 0 10px}
+header{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;text-align:center;font-size:1.4rem;font-weight:700;margin-bottom:14px}
+.btn{display:block;width:100%;background:var(--p);color:#fff;border-radius:8px;padding:14px;font-weight:700;margin-top:16px}
+.btn:disabled{opacity:.45}
+.line{display:flex;justify-content:space-between;gap:12px;margin:10px 0;color:var(--mute)}
+.line b{color:var(--ink)}
+input{width:100%;border:1px solid var(--line);border-radius:8px;padding:13px;margin:5px 0}
+.cats{display:flex;gap:16px;overflow-x:auto}
+.cats button{font-size:.8rem;flex:none}
+.cats i{display:grid;place-items:center;width:52px;height:52px;border-radius:8px;background:var(--tint);font-style:normal;font-size:1.5rem;margin-bottom:4px}
+.cats .on i{outline:2px solid var(--p)}
+.banner{margin-top:18px;border-radius:8px;padding:24px 20px;background:linear-gradient(115deg,#7a1fe0,#4a2be8);color:#fff}
+.banner b{display:block;font-size:2rem;color:#ffc93c}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{position:relative;min-width:0}
+.pic{display:grid;place-items:center;width:100%;aspect-ratio:1;background:var(--soft);border-radius:8px;font-size:4.5rem}
+.heart{position:absolute;top:8px;right:8px;background:#fff;border-radius:6px;width:28px;height:28px}
+.hero{aspect-ratio:4/3;font-size:8rem;margin:0 -20px;width:calc(100% + 40px);border-radius:0}
+.row{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row .pic{width:80px;font-size:2.6rem;flex:none}
+.row div{flex:1}
+.step{display:flex;justify-content:flex-end;align-items:center;gap:10px}
+.step button{width:24px;height:24px;border-radius:4px;background:var(--line)}
+.step button+button{background:var(--p);color:#fff}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{font-size:.75rem;color:var(--mute);width:70px}
+nav span{display:block;font-size:1.4rem;line-height:1.2}
+nav .on{color:var(--p);font-weight:700}
+.full{min-height:75vh;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.splash{position:fixed;inset:0;background:var(--p);color:#fff;display:grid;place-items:center;font-size:2rem;font-weight:700;z-index:5}
+[hidden]{display:none}
+
+@keyframes up{from{opacity:0;transform:translateY(24px) scale(.96)}}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.25)}}
+@keyframes float{50%{transform:translateY(-12px) rotate(6deg)}}
+@keyframes flow{to{background-position:200% 0}}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.enter>*,.enter .card,.enter .row{animation:up .55s cubic-bezier(.2,.8,.2,1) both}
+.enter>:nth-child(2),.enter .card:nth-child(2),.enter .row:nth-of-type(2){animation-delay:.07s}
+.enter>:nth-child(3),.enter .card:nth-child(3),.enter .row:nth-of-type(3){animation-delay:.14s}
+.enter>:nth-child(n+4),.enter .card:nth-child(n+4),.enter .row:nth-of-type(n+4){animation-delay:.21s}
+button{transition:transform .18s,box-shadow .25s}button:active{transform:scale(.92)}
+.btn{position:relative;overflow:hidden;background:linear-gradient(100deg,#4a2be8,#8b2cf5,#4a2be8);background-size:200% 100%;animation:flow 4s linear infinite;box-shadow:0 8px 20px #4a2be850}
+.btn::after,.banner::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff55,transparent);animation:shine 3.5s infinite;pointer-events:none}
+.banner{position:relative;overflow:hidden;border-radius:20px}
+.pic{border-radius:18px;background:radial-gradient(circle at 30% 25%,#fff,var(--tint));transition:transform .25s,box-shadow .25s}
+.pic:hover{transform:translateY(-4px);box-shadow:0 12px 24px #4a2be830}
+.full>div,.splash{animation:float 2.5s ease-in-out infinite}
+.splash{transition:opacity .5s,visibility .5s}.splash.hide{opacity:0;visibility:hidden}
+.pop{animation:pop .45s}
+.total{margin:22px 0 4px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 4px 14px #1d11450d;font-variant-numeric:tabular-nums}
+.total h3{margin:0;padding:14px 16px 6px;font-size:1rem}
+.total .line{margin:0;padding:6px 16px}
+.total .line b{font-weight:600}
+.total .save,.total .line.save b,.total .line .free{color:#157347}
+.total .line.pay{margin-top:8px;padding:14px 16px;border-top:1px dashed #c9c9d1;color:var(--ink);font-size:1.1rem;font-weight:700}
+.total .line.pay b{font-weight:700}
+.total p{margin:0;padding:10px 16px;background:#e8f6ee;color:#157347;font-size:.85rem;font-weight:700;text-align:center}
+.bit{position:fixed;top:-20px;width:9px;height:14px;animation:fall 2.4s ease-in forwards;pointer-events:none;z-index:9}
+.scene{position:fixed;inset:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 35%,#4a2be8,#1d1145 55%,#0c0724)}
+.splash.scene{animation:none;font-size:1rem}
+.scene::before{content:"";position:absolute;top:8%;right:12%;width:64px;height:64px;border-radius:50%;background:#ffe9a3;box-shadow:0 0 60px 18px #ffe9a366;animation:rise 1.4s both}
+.scene::after{content:"🪦  🌿  🪦  🍟  🪦";position:absolute;bottom:-6px;font-size:2.4rem;white-space:pre;animation:rise 1.2s .3s both}
+.boo{width:170px;filter:drop-shadow(0 0 24px #c9b8ff);animation:boo .9s cubic-bezier(.2,1.6,.4,1) both}
+.boo g{animation:float 2.4s ease-in-out infinite;transform-origin:center}
+.eye{animation:blink 3s infinite;transform-box:fill-box;transform-origin:center}
+.word{display:flex;font-size:2.8rem;font-weight:700}
+.word span{animation:drop .6s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--i)*.08s + .5s);text-shadow:0 4px 0 #8b2cf5}
+.tag{margin:0;animation:up .6s 1.4s both}
+.load{width:180px;height:6px;border-radius:9px;background:#ffffff33;overflow:hidden}
+.load i{display:block;height:100%;background:#ffd95a;animation:fill 2.6s ease-in-out both}
+.scene .btn{max-width:300px;animation:up .6s 1.8s both,flow 4s linear infinite;margin-bottom:40px}
+.spark{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;animation:twinkle 2s infinite}
+@keyframes boo{from{opacity:0;transform:translateY(-60vh) scale(.3) rotate(-25deg)}}
+@keyframes drop{from{opacity:0;transform:translateY(-50px) rotate(20deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(80px)}}
+@keyframes blink{45%,55%{transform:scaleY(1)}50%{transform:scaleY(.1)}}
+@keyframes fill{from{width:0}}
+@keyframes twinkle{50%{opacity:.1;transform:scale(.4)}}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px;overflow:visible;padding:4px 0}
+.cats button{display:flex;flex-direction:column;align-items:center;gap:6px;line-height:1.2;min-width:0}
+.cats i{width:60px;height:60px;border-radius:18px;margin:0;transition:none}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.cartbtn{position:relative;width:48px;height:48px;border-radius:16px;background:var(--soft);font-size:1.4rem;flex:none}
+.cartbtn b{position:absolute;top:-6px;right:-6px;min-width:21px;border-radius:11px;background:#b02ee8;color:#fff;font-size:.75rem}
+.banner{transition:transform .3s,box-shadow .3s}
+input[type=search]{transition:box-shadow .25s,border-color .25s}
+@media(hover:hover){
+.card:hover .pic{transform:translateY(-6px) scale(1.03);box-shadow:0 16px 28px #4a2be840}
+.banner:hover{transform:scale(1.03);box-shadow:0 14px 30px #4a2be855}
+.cartbtn:hover{transform:rotate(-10deg) scale(1.1)}
+input[type=search]:hover{border-color:var(--p);box-shadow:0 6px 18px #4a2be825}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px #4a2be870}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.bit{display:none}}
+.card{display:flex;flex-direction:column}
+.name{margin-top:8px;font-weight:600;line-height:1.3}
+.card small{color:var(--mute)}
+.buy{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:auto;padding-top:8px}
+.buy b{font-size:1.1rem}
+.add{width:34px;height:34px;border-radius:10px;background:var(--p);color:#fff;font-size:1.4rem;line-height:1}
+.buy .step{gap:8px}.buy .step button{width:28px;height:28px;border-radius:8px}
+.step button:disabled{opacity:.35}
+.grid{gap:14px}
+.card{border:2px solid var(--line);border-radius:22px;padding:8px;background:#fff;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card.picked{border-color:var(--p);box-shadow:0 10px 24px #4a2be830}
+.card .pic{aspect-ratio:1/.9;border-radius:16px}
+.card:hover .pic{transform:none;box-shadow:none}
+.name{min-height:2.6em;padding:0 2px}
+.card small{padding:0 2px}
+.buy{flex-wrap:wrap;min-height:44px}
+.add,.buy .step{width:84px;height:36px;border-radius:12px;flex:none}
+.add{font-size:.95rem;font-weight:700}
+.buy .step{justify-content:space-between;background:var(--soft);padding:3px;font-weight:700;animation:pop .3s}
+.buy .step button{width:30px;height:30px;border-radius:9px;background:#fff;color:var(--p);font-size:1.2rem;line-height:1}
+.buy .step button+button{background:var(--p);color:#fff}
+@media(hover:hover){.card:hover{transform:translateY(-6px);box-shadow:0 16px 30px #4a2be835;border-color:var(--tint)}}
+.hello{position:fixed;inset:0;overflow:hidden;background:linear-gradient(160deg,#ffd95a,#ff9a5a 60%,#ff6fa5);display:flex;align-items:flex-end;justify-content:center}
+.snacks{position:absolute;left:50%;top:28%;animation:spin 22s linear infinite}
+.snacks i{position:absolute;margin:-32px;width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;font-size:2rem;box-shadow:0 10px 22px #0002;transform:rotate(calc(var(--i)*60deg)) translateY(-120px) rotate(calc(var(--i)*-60deg))}
+.sheet{position:relative;width:100%;max-width:430px;background:#fff;border-radius:36px 36px 0 0;padding:64px 26px calc(28px + env(safe-area-inset-bottom,0px));text-align:center;animation:slide .7s cubic-bezier(.2,1.1,.4,1) both}
+.sheet .boo{position:absolute;width:96px;left:calc(50% - 48px);top:-72px;filter:drop-shadow(0 8px 12px #0004);animation:none}
+.sheet h1{margin:0;font-size:2rem;line-height:1.15;color:#1d1145}
+.sheet p{color:var(--mute);margin:10px 0 0}
+@keyframes slide{from{transform:translateY(100%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:4;background:#fff;margin:-16px -20px 8px;padding:14px 20px 10px;box-shadow:0 6px 14px #1d114510}
+.search{display:flex;align-items:center;gap:10px;margin-top:10px;padding:2px 8px 2px 16px;border-radius:14px;border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#4a2be8,#ff6fa5,#ffd95a,#4a2be8) border-box;background-size:200% 100%;animation:flow 4s linear infinite;box-shadow:0 8px 22px #4a2be825;transition:transform .25s}
+.search:focus-within{transform:scale(1.02);box-shadow:0 12px 28px #4a2be850}
+.search input,.search input:hover{border:0;outline:0;box-shadow:none;background:none;margin:0}
+.cats button i{background:linear-gradient(145deg,#fff,var(--tint));box-shadow:0 8px 16px #4a2be825}
+.cats .on{color:var(--p);font-weight:700}.cats .on i{outline:0;background:linear-gradient(145deg,#4a2be8,#b02ee8)}
+.banner{min-height:150px;background:linear-gradient(120deg,#1d1145,#4a2be8,#b02ee8,#4a2be8);background-size:300% 100%;animation:flow 6s linear infinite}
+.banner span,.banner b{display:block;position:relative}
+.banner .boo{position:absolute;right:14px;bottom:8px;width:92px;animation:float 2.4s ease-in-out infinite}
+.banner i{position:absolute;font-style:normal;font-size:1.5rem;animation:float 2.8s ease-in-out infinite;right:112px;top:12px}
+.banner i:nth-of-type(2){right:14px;top:8px;animation-delay:.6s}.banner i:nth-of-type(3){right:118px;top:104px;animation-delay:1.2s}
+.ticker{overflow:hidden;white-space:nowrap;margin:16px -20px 0;padding:8px 0;background:#ffd95a;color:#1d1145;font-weight:700;font-size:.85rem;transform:rotate(-2deg)}
+.ticker div{display:inline-block;animation:tick 14s linear infinite}
+.fire{display:inline-block;animation:pop .9s infinite}
+.card{transition:transform .25s,box-shadow .25s,border-color .25s,opacity .5s,translate .5s}
+.card.rev{opacity:0;translate:0 40px}.enter #grid .card{animation:none}
+@keyframes tick{to{transform:translateX(-50%)}}
+.hello{background:linear-gradient(#241457,#4a2be8)}
+.art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hello .sheet{padding-top:30px;z-index:1}
+.hello h1{text-wrap:balance}
+.eye{animation:blink 3.4s infinite;transform-box:fill-box;transform-origin:center}
+.price{display:flex;align-items:baseline;gap:4px;white-space:nowrap}.price s{color:var(--mute);font-size:.8rem}
+.card .price{flex-direction:column;gap:0;line-height:1.15}
+a.paylink,a.walink{text-align:center;text-decoration:none}
+a.walink{background:#0b7a55;animation:none}
+.upibox{margin-top:12px;padding:16px;border:2px dashed var(--p);border-radius:16px;background:var(--soft);text-align:center}
+.upibox .id{display:block;margin:6px 0 10px;font-size:1.15rem;user-select:all;overflow-wrap:anywhere}
+.upibox button{background:var(--p);color:#fff;border-radius:10px;padding:8px 18px;font-weight:700}
+.card .pic{position:relative}
+.card.sold{background:#f7f7f9}
+.card.sold .pic{background:#ececf1;color:#0006;filter:grayscale(1)}
+.card.sold .pic em{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:5px 10px;border-radius:8px;background:#25252b;color:#fff;font:700 .75rem 'Plus Jakarta Sans',sans-serif;white-space:nowrap}
+.card.sold .name,.card.sold .price{color:var(--mute)}
+.card.sold .add{background:#e4e4e8;color:#77777f;font-size:.8rem;cursor:not-allowed;transform:none}
+@media(hover:hover){.card.sold:hover{transform:none;box-shadow:none;border-color:var(--line)}}
+</style>
+</head>
+<body>
+<div class="splash scene" id="splash"></div>
+<main id="app"></main>
+<script>
+const UPI_ID = "shrutpatel3337@axl";
+const STORE = "Craveyard";
+const WHATSAPP = "";              // your 10-digit WhatsApp number
+const SHEET_URL = "";             // paste your Apps Script web app URL here (ends in /exec)
+const ITEMS = [
+ ["coke","🥤","Coca-Cola can 300 ml",40,8,45],
+ ["thums","🥤","Thums Up can 300 ml",40,10,45],
+ ["sprite","🍋","Sprite can 300 ml",40,6,45],
+ ["frooti","🥭","Frooti",20,12,25],
+ ["redbull","⚡","Red Bull 250 ml",125,4,135],
+ ["lays","🥔","Lay’s chips",20,15,25],
+ ["kurkure","🌶️","Kurkure",20,15,25],
+ ["maggi","🍜","Maggi cup noodles",50,7,60],
+ ["oreo","🍪","Oreo biscuits",35,9,40],
+ ["dairy","🍫","Dairy Milk",50,8,55],
+ // sample sold-out products (stock 0)
+ ["sevenup","🍋","7Up can 300 ml",40,0,45],
+ ["kitkat","🍫","KitKat",25,0,30],
+ ["popcorn","🍿","Act II popcorn",30,0,35]
+];
+const $ = id => document.getElementById(id);
+const CAT = {coke:"Drinks",thums:"Drinks",sprite:"Drinks",frooti:"Drinks",redbull:"Drinks",lays:"Chips",kurkure:"Chips",maggi:"Noodles",oreo:"Sweets",dairy:"Sweets",sevenup:"Drinks",kitkat:"Sweets",popcorn:"Chips"};
+const CATS = [["Drinks","🥤"],["Chips","🥔"],["Noodles","🍜"],["Sweets","🍫"]];
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
+const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const fresh = () => Object.fromEntries(ITEMS.map(i => [i[0], i[4]]));
+let stock = { ...fresh(), ...load("stock", {}) }, saved = load("saved", []), orders = load("orders", []);
+let busy = false, snapshot = "";
+let unconfirmed = false; // an order was sent but no reply came back; leave the cart alone so it can be retried as is
+let cart = {}, view = "welcome", cat = "All", query = "", current = "", msg = "", form = {};
+const item = id => ITEMS.find(i => i[0] === id);
+const inCart = () => Object.keys(cart).filter(id => cart[id] > 0);
+const total = () => inCart().reduce((s, id) => s + item(id)[3] * cart[id], 0);
+const catButtons = () => CATS.map(c => `<button data-cat="${c[0]}" class="${cat === c[0] ? "on" : ""}"><i>${c[1]}</i>${c[0]}</button>`).join("");
+const hasUpi = () => UPI_ID !== "yourname@upi";
+let upiShown = false;
+const upiLink = () => `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(STORE)}&am=${total().toFixed(2)}&cu=INR&tn=${encodeURIComponent(STORE + " order")}`;
+const showUpi = () => { upiShown = true; const box = $("upibox"); if (box) { box.hidden = false; $("upiask").hidden = true; } };
+const payBlock = () => !total() ? "<p>Your cart is empty.</p>" : `<a class="btn paylink" href="${upiLink()}">Pay ₹${total()} now</a>
+  <p id="upiask" style="text-align:center" ${upiShown ? "hidden" : ""}><button data-act="showupi" style="color:var(--p);font-weight:700">UPI app not opening?</button></p>
+  <div id="upibox" class="upibox" ${upiShown ? "" : "hidden"}>Open any UPI app and pay <b>₹${total()}</b> to<b class="id">${UPI_ID}</b><button data-act="copy">Copy UPI ID</button></div>`;
+let lastOrder = "";
+// the message the customer sends you; build it before the cart is emptied
+const orderText = () => [`New ${STORE} order`, `Name: ${form.name}`, `Room: ${form.room}`, `Phone: ${form.phone}`, `UTR: ${form.utr}`, "",
+  ...inCart().map(id => `${cart[id]} x ${item(id)[2]} - Rs ${item(id)[3] * cart[id]}`), "", `Total: Rs ${total()}`].join("\n");
+const waButton = () => WHATSAPP && lastOrder ? `<p><b>One last step:</b> send us your order on WhatsApp.</p><a class="btn walink" href="https://wa.me/91${WHATSAPP}?text=${encodeURIComponent(lastOrder)}" target="_blank" rel="noopener">Send order on WhatsApp</a>` : "";
+const head = t => `<header><button data-go="home" aria-label="Back to home">‹</button>${t}<span></span></header>`;
+const sum = () => {
+  const mrp = inCart().reduce((n, id) => n + Math.max(item(id)[5] || 0, item(id)[3]) * cart[id], 0), saved = mrp - total();
+  return `<div class="total"><h3>Bill details</h3><div class="line">Item total (MRP)<b>₹${mrp}</b></div>${saved > 0 ? `<div class="line save">You save<b>− ₹${saved}</b></div>` : ""}<div class="line">Delivery fee<b class="free">Free</b></div><div class="line pay">Total payable<b id="amt">₹${total()}</b></div>${saved > 0 ? `<p>You saved ₹${saved} on this order</p>` : ""}</div>`; };
+const qty = id => { const q = cart[id] || 0, left = stock[id];
+  if (!left) return `<button class="add" disabled>Sold out</button>`;
+  if (!q) return `<button class="add" data-add="${id}" aria-label="Add ${item(id)[2]}">Add</button>`;
+  return `<span class="step"><button data-dec="${id}" aria-label="Remove one">−</button>${q}<button data-add="${id}" aria-label="Add one" ${q >= left ? "disabled" : ""}>+</button></span>`; };
+// our price, with the MRP crossed out beside it when it is higher
+const priceTag = id => { const i = item(id); const n = cart[id] || 1; return `<span class="price"><b>₹${i[3] * n}</b>${i[5] > i[3] ? `<s aria-label="MRP ₹${i[5] * n}">₹${i[5] * n}</s>` : ""}</span>`; };
+const card = i => `<div class="card ${cart[i[0]] ? "picked" : ""} ${stock[i[0]] ? "" : "sold"}" data-id="${i[0]}"><div class="pic">${i[1]}${stock[i[0]] ? "" : "<em>SOLD OUT</em>"}</div><div class="name">${i[2]}</div><small>${stock[i[0]] ? stock[i[0]] + " left" : "Back soon"}</small><div class="buy">${priceTag(i[0])}${qty(i[0])}</div></div>`;
+const grid = list => list.length ? `<div class="grid">${list.map(card).join("")}</div>` : "<p>Nothing here yet.</p>";
+const shown = () => ITEMS.filter(i => (cat === "All" || CAT[i[0]] === cat) && i[2].toLowerCase().includes(query.toLowerCase()));
+const input = (id, label, extra = "") => `<input id="${id}" placeholder="${label}" aria-label="${label}" value="${(form[id] || "").replace(/"/g, "&quot;")}" ${extra}>`;
+
+const BOO = `<svg class="boo" viewBox="0 0 120 130" role="img" aria-label="Boo, the Craveyard ghost"><g><path d="M15 62C15 28 35 10 60 10s45 18 45 52v55l-15-11-15 13-15-13-15 13-15-13-15 11z" fill="#fff"/><g class="face"></g></g></svg>`;
+const eye = (x, ry = 10) => `<ellipse class="eye" cx="${x}" cy="52" rx="7" ry="${ry}" fill="#1d1145"/>`;
+const stroke = d => `<path d="${d}" fill="none" stroke="#1d1145" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+const cheeks = '<circle cx="33" cy="70" r="6" fill="#ff9ec4"/><circle cx="87" cy="70" r="6" fill="#ff9ec4"/>';
+const FACES = [
+  eye(44) + eye(76) + cheeks + '<path d="M48 70q12 18 24 0z" fill="#1d1145"/>', // happy
+  eye(44, 12) + eye(76, 12) + '<ellipse cx="60" cy="78" rx="8" ry="11" fill="#1d1145"/>', // surprised
+  eye(44) + stroke("M68 52q8-8 16 0") + cheeks + stroke("M46 72q14 12 28 0"), // wink
+  stroke("M37 46l12 6-12 6M83 46l-12 6 12 6") + cheeks + '<path d="M46 70h28q-2 16-14 16T46 70z" fill="#1d1145"/><path d="M53 82q7-9 14 0-7 8-14 0z" fill="#ff6f9c"/>', // yummy
+  eye(44, 8) + eye(76, 8) + stroke("M35 38l16 6M85 38l-16 6") + stroke("M48 80q12-12 24 0"), // grumpy
+  '<g fill="#ff3d7f" font-size="24" text-anchor="middle"><text x="44" y="61">♥</text><text x="76" y="61">♥</text></g>' + cheeks + stroke("M48 72q12 12 24 0") // love
+];
+let mood = 0;
+const paintFaces = () => document.querySelectorAll(".boo .face").forEach(f => f.innerHTML = FACES[mood]);
+setInterval(() => { mood = (mood + 1) % FACES.length; paintFaces(); }, 900);
+const BRAND = BOO + `<div class="word" aria-label="Craveyard">${[..."Craveyard"].map((c, i) => `<span style="--i:${i}">${c}</span>`).join("")}</div>` + Array.from({length: 24}, (_, i) => `<i class="spark" style="left:${(i * 41) % 100}%;top:${(i * 23) % 80}%;animation-delay:${(i % 7) * .3}s"></i>`).join("");
+const cartButton = () => { const n = inCart().length; return `<button class="cartbtn" data-go="cart" aria-label="Cart, ${n} items">🛒${n ? `<b>${n}</b>` : ""}</button>`; };
+let audio;
+function tone(notes, type = "sine") {
+  try {
+    audio ||= new (window.AudioContext || window.webkitAudioContext)();
+    audio.resume();
+    notes.forEach((f, i) => {
+      const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * .09;
+      o.type = type; o.frequency.value = f;
+      g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .16);
+      o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .17);
+    });
+  } catch (e) {}
+}
+// Welcome screen: a 12-second movie night, drawn on canvas
+function movieNight(cv) {
+  const g = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const TAU = Math.PI * 2, LOOP = 12, INK = "#1d1145", SKIN = "#f2b48a", SHADE = "#d98f68";
+  const clamp = v => Math.max(0, Math.min(1, v));
+  const ease = (a, b, t) => { const p = clamp((t - a) / (b - a)); return p * p * (3 - 2 * p); };
+  const mix = (a, b, p) => a + (b - a) * p;
+  const fill = c => { g.fillStyle = c; g.fill(); };
+  const oval = (x, y, rx, ry, c, r = 0) => { g.beginPath(); g.ellipse(x, y, Math.max(0, rx), Math.max(0, ry), r, 0, TAU); fill(c); };
+  const box = (x, y, w, h, r, c) => { g.beginPath(); g.roundRect(x, y, w, h, r); fill(c); };
+  const shape = (d, c) => { g.fillStyle = c; g.fill(new Path2D(d)); };
+  const line = (d, c, w) => { g.strokeStyle = c; g.lineWidth = w; g.lineCap = g.lineJoin = "round"; g.stroke(new Path2D(d)); };
+  const grad = (x0, y0, x1, y1, a, b) => { const l = g.createLinearGradient(x0, y0, x1, y1); l.addColorStop(0, a); l.addColorStop(1, b); return l; };
+  const glow = (x, y, r, rgb, a) => { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, `rgba(${rgb},${a})`); q.addColorStop(1, `rgba(${rgb},0)`); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); };
+  const chip = (x, y, r, s = 1) => { g.save(); g.translate(x, y); g.rotate(r); g.scale(s, s); shape("M-10-4Q0-11 11-3Q5 10-3 9Q-11 5-10-4Z", "#ffcf4d"); line("M-5-3Q1-6 6-2", "#fff0b0", 1.6); g.restore(); };
+
+  // movie light: [time, r, g, b, strength]
+  const LIGHT = [[0, 90, 210, 255, .30], [2.6, 120, 160, 255, .26], [4.4, 255, 170, 90, .28], [6.4, 90, 190, 255, .28], [7.6, 60, 80, 190, .12], [8.55, 50, 50, 140, .08], [8.75, 255, 235, 240, .55], [9.3, 255, 80, 110, .34], [10.4, 255, 190, 90, .30], [12, 90, 210, 255, .30]];
+  const lightAt = t => { let i = 1; while (i < LIGHT.length - 1 && LIGHT[i][0] < t) i++; const a = LIGHT[i - 1], b = LIGHT[i], p = ease(a[0], b[0], t); return [1, 2, 3, 4].map(k => mix(a[k], b[k], p)); };
+
+  // sleeve: shoulder -> elbow -> hand, elbow kept low and out so it never covers the face
+  function arm(sx, sy, ex, ey, hx, hy) {
+    line(`M${sx} ${sy}L${ex} ${ey}`, "#f2a81d", 32);
+    line(`M${ex} ${ey}L${hx} ${hy}`, "#ffc233", 27);
+    line(`M${mix(ex, hx, .7)} ${mix(ey, hy, .7)}L${mix(ex, hx, .8)} ${mix(ey, hy, .8)}`, "#e8940f", 29);
+  }
+  const hand = (x, y) => { oval(x, y, 14, 13, SKIN); line(`M${x - 6} ${y + 4}q6 5 12 0`, SHADE, 2.5); };
+
+  function room(W, H, ox, oy, s, t, clock) {
+    g.fillStyle = grad(0, 0, 0, H, "#140c34", "#35207a"); g.fillRect(0, 0, W, H);
+    g.save(); g.translate(ox, oy); g.scale(s, s);
+    // window, moon, far hostel block
+    box(248, 44, 112, 122, 14, "#4b378f"); box(254, 50, 100, 110, 9, grad(0, 50, 0, 160, "#0b0828", "#27266c"));
+    for (let i = 0; i < 14; i++) { g.globalAlpha = .35 + .65 * Math.abs(Math.sin(clock * 1.3 + i)); oval(260 + (i * 37) % 88, 56 + (i * 23) % 56, 1.2, 1.2, "#fff"); } g.globalAlpha = 1;
+    glow(330, 74, 36, "255,233,163", .5); oval(330, 74, 14, 14, "#ffe9a3"); oval(336, 70, 12, 12, "#151148");
+    box(262, 122, 30, 38, 2, "#0d0a2a"); box(296, 108, 42, 52, 2, "#120d34");
+    [[268, 129], [280, 141], [303, 116], [321, 130], [303, 144]].forEach((w, i) => box(w[0], w[1], 6, 7, 1, Math.sin(clock * .4 + i * 2) > -.5 ? "#ffd95a" : "#2a2358"));
+    line("M304 50v110M254 104h100", "#4b378f", 4);
+    // poster
+    g.save(); g.translate(72, 108); g.rotate(-.06); box(-34, -46, 68, 92, 5, "#ff6fa5"); oval(0, -8, 20, 20, "#ffd95a"); shape("M-13 4q0-26 13-26t13 26l-6-4-7 5-7-5z", "#fff"); oval(-5, -9, 2.4, 3.4, INK); oval(5, -9, 2.4, 3.4, INK); box(-24, 24, 48, 6, 3, "#fff"); box(-16, 34, 32, 4, 2, "#ffffffaa"); g.restore();
+    if (oy > 90 * s) { g.textAlign = "center"; g.font = "700 30px 'Plus Jakarta Sans',sans-serif"; g.fillStyle = "#8b2cf5"; g.fillText("Craveyard", 195, -37); g.fillStyle = "#fff"; g.fillText("Craveyard", 195, -40); g.font = "600 12px 'Plus Jakarta Sans',sans-serif"; g.fillStyle = "#b9a8ff"; g.fillText("NOW SHOWING · MIDNIGHT CRAVINGS", 195, -18); }
+    // fairy lights
+    line("M-60 8Q50 52 150 22T300 30T450 10", "#6a56b0", 1.5);
+    [[2, 28], [52, 35], [104, 28], [154, 22], [206, 17], [258, 24], [306, 30], [358, 28]].forEach((b, i) => { const a = .55 + .45 * Math.sin(clock * 2 + i * 1.7), c = ["255,217,90", "255,111,165", "110,230,255"][i % 3]; glow(b[0], b[1] + 6, 20, c, .45 * a); oval(b[0], b[1] + 6, 3.5, 5, `rgb(${c})`); });
+    // floor and rug
+    oval(195, 414, 260, 40, "#1a1045"); oval(195, 408, 172, 24, "#4a2be8"); oval(195, 408, 140, 17, "#5c3df0");
+  }
+
+  function draw(clock) {
+    const t = still ? 1.2 : clock % LOOP;
+    const dpr = Math.min(devicePixelRatio || 1, 2), W = cv.clientWidth, H = cv.clientHeight;
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const sheet = cv.parentElement.querySelector(".sheet"), avail = H - (sheet ? sheet.offsetHeight : 230) + 14;
+    const s = Math.max(.35, Math.min(W / 390, avail / 418, 1.35)), ox = (W - 390 * s) / 2, oy = avail - 424 * s;
+    room(W, H, ox, oy, s, t, clock);
+
+    const scare = ease(8.6, 8.72, t) * (1 - ease(9.5, 10, t)), tense = ease(6.8, 8.4, t) * (1 - ease(8.55, 8.65, t)), laugh = ease(9.7, 10.1, t) * (1 - ease(11.3, 11.9, t));
+    const jump = t > 8.6 && t < 9.3 ? Math.sin((t - 8.6) / .7 * Math.PI) * 26 : 0;
+    const breathe = Math.sin(clock * 2.2) * 2, shake = laugh * Math.sin(clock * 22) * 2.2;
+    const bodyY = breathe - jump + shake + tense * 5;
+
+    // Boo jumps out from behind the beanbag
+    const boo = ease(8.6, 8.85, t) * (1 - ease(11.1, 11.7, t));
+    if (boo > 0) { g.save(); g.translate(318, 300 - boo * 92 + Math.sin(clock * 5) * 4); g.rotate(.18 + Math.sin(clock * 4) * .06); glow(0, 0, 66, "200,184,255", .5 * boo); shape("M-30 4C-30-22-16-34 0-34S30-22 30 4V40L20 33 10 40 0 33-10 40-20 33-30 40Z", "#fff");
+      if (t < 9.7) { oval(-10, -10, 4.5, 6.5, INK); oval(10, -10, 4.5, 6.5, INK); oval(0, 8, 7, 9, INK); } else { line("M-15-9q5-7 10 0M5-9q5-7 10 0", INK, 3); shape("M-11 3h22q-2 14-11 14T-11 3Z", INK); }
+      oval(-19, 2, 5, 3.5, "#ff9ec4"); oval(19, 2, 5, 3.5, "#ff9ec4"); g.restore(); }
+
+    // beanbag
+    g.save(); g.translate(195, 400); g.scale(1 + jump * .002, 1 - jump * .002);
+    g.translate(-195, -400);
+    shape("M58 392C46 318 92 232 195 232S344 318 332 392C318 418 72 418 58 392Z", grad(80, 230, 300, 415, "#d0418c", "#5b1c72"));
+    line("M92 318q14-52 58-70", "#ff8fc0", 6); line("M300 330q4 30-10 52", "#4a145e", 4); g.restore();
+
+    // legs, crossed
+    shape("M108 372Q138 340 195 356Q252 340 282 372Q300 396 270 406Q232 414 195 392Q158 414 120 406Q90 396 108 372Z", grad(0, 350, 0, 410, "#4d5fc4", "#242c70"));
+    [[112, 398, .25], [278, 398, -.25]].forEach(f => { oval(f[0], f[1], 27, 14, "#fff", f[2]); oval(f[0], f[1] + 6, 24, 6, "#ff5a4e", f[2]); });
+
+    g.save(); g.translate(0, bodyY);
+    // hood, hoodie
+    oval(195, 252, 62, 30, "#e8940f");
+    shape("M128 372Q126 262 162 246Q195 236 228 246Q264 262 262 372Q195 394 128 372Z", grad(140, 250, 250, 380, "#ffd44d", "#f09a14"));
+    line("M183 258l-4 40M207 258l4 40", "#fff6d8", 3.5); oval(179, 300, 3, 5, "#fff6d8"); oval(211, 300, 3, 5, "#fff6d8");
+
+    // head
+    g.save();
+    const lean = tense * 9;
+    g.translate(195, 196 + lean + Math.sin(clock * 2.2 + .6) * 1.2 - scare * 7);
+    g.rotate(Math.sin(clock * .7) * .03 + laugh * Math.sin(clock * 8) * .05);
+    g.scale(1 + tense * .04, 1 + tense * .04);
+    box(-16, 34, 32, 26, 10, SHADE);
+    oval(-54, 6, 11, 14, SKIN); oval(54, 6, 11, 14, SKIN); oval(-55, 6, 5, 7, SHADE); oval(55, 6, 5, 7, SHADE);
+    shape("M-54-8C-56-72 56-72 54-8C56 30 32 56 0 56S-56 30-54-8Z", grad(0, -55, 0, 55, "#ffc59a", SKIN));
+    const up = scare * 7;
+    g.save(); g.translate(0, -up);
+    shape("M-58 2C-70-46-42-78-8-72C4-90 44-80 44-64C66-58 66-24 56 2C52-20 46-30 40-34C20-22-10-24-26-38C-32-26-42-20-50-18C-52-12-54-6-58 2Z", "#2a1710");
+    line("M-34-54q18-16 40-10M20-62q16 2 24 14", "#5a3826", 5); g.restore();
+
+    // face
+    const happy = laugh > .5, sip = ease(4.9, 5.2, t) * (1 - ease(5.9, 6.1, t));
+    const blink = (clock % 3.1) > 2.96 ? .12 : 1, wide = 1 + tense * .18 + scare * .45;
+    [-21, 21].forEach(x => {
+      if (happy || sip > .5) { line(`M${x - 10} 5q10 -12 20 0`, INK, 4.5); return; }
+      oval(x, 2, 12 * wide, 13 * wide * blink, "#fff");
+      const px = x + Math.sin(clock * 1.1) * 2.5 * (1 - scare), py = 4 + (1 - scare) * 2, pr = scare > .5 ? 3.6 : 6.5;
+      if (blink > .5) { oval(px, py, pr, pr * 1.15, INK); oval(px + 2, py - 3, 2.2, 2.2, "#fff"); }
+    });
+    const brow = -18 - tense * 5 - scare * 11;
+    line(`M-33 ${brow + 2 - tense * 3}q11-6 23 ${-tense * 2}M10 ${brow - tense * 2}q12-5 23 ${2 - tense * 3}`, "#2a1710", 5);
+    oval(-35, 24, 9, 6, "#ff7f8e66"); oval(35, 24, 9, 6, "#ff7f8e66");
+    line("M-3 12q-4 10 4 11", SHADE, 3);
+    const bite = ease(1.65, 1.95, t) * (1 - ease(2.1, 2.3, t)), chewing = t > 2.3 && t < 4 ? 1 : 0;
+    if (scare > .4) { oval(0, 37, 12, 15 * scare, "#6e1233"); oval(0, 44, 7, 5 * scare, "#ff6f8e"); }
+    else if (happy) { shape("M-18 28h36q-3 24-18 24T-18 28Z", "#6e1233"); box(-14, 28, 28, 6, 2, "#fff"); oval(0, 46, 9, 4.5, "#ff6f8e"); }
+    else if (bite > .1 || sip > .5) oval(0, 36, 9 * Math.max(bite, sip * .6), 10 * Math.max(bite, sip * .6), "#6e1233");
+    else if (chewing) { const c = Math.abs(Math.sin(t * 11)); oval(Math.sin(t * 5.5) * 3, 36, 9, 2 + c * 4, "#6e1233"); oval(-31, 28 + c * 2, 8, 7, "#ffc59a88"); }
+    else if (tense > .4) oval(0, 37, 6, 5, "#6e1233");
+    else line("M-12 33q12 10 24 0", "#6e1233", 4);
+    g.restore();
+
+    // left hand: bucket -> mouth -> bucket, stops halfway when the film gets tense
+    let p = ease(.8, 1.8, t) * (1 - ease(2.2, 3.1, t)) + .55 * ease(6.6, 7.6, t) * (1 - ease(8.6, 8.75, t));
+    let lx = mix(106, 176, p) - Math.sin(p * Math.PI) * 14, ly = mix(326, 232, p);
+    lx = mix(lx, 92, scare); ly = mix(ly, 190, scare);
+    arm(148, 274, mix(mix(104, 122, p), 92, scare), mix(mix(302, 312, p), 258, scare), lx, ly);
+    if ((t > .9 && t < 2.1) || (t > 6.7 && t < 8.6)) chip(lx + 9, ly - 9, -.5, 1.15);
+    hand(lx, ly);
+
+    // right hand: cold can, raised for a sip
+    const q = ease(3.8, 4.8, t) * (1 - ease(6, 6.8, t));
+    let rx = mix(286, 231, q) + Math.sin(q * Math.PI) * 14, ry = mix(322, 244, q);
+    rx = mix(rx, 302, scare); ry = mix(ry, 210, scare);
+    arm(242, 274, mix(mix(290, 272, q), 300, scare), mix(mix(296, 314, q), 262, scare), rx, ry);
+    g.save(); g.translate(rx, ry); g.rotate(-q * .95 + scare * .5);
+    box(-14, -34, 28, 50, 8, grad(-14, 0, 14, 0, "#4ee6d0", "#168f8a")); box(-14, -18, 28, 16, 0, "#fff"); oval(0, -10, 6, 6, "#ff5a4e"); oval(0, -33, 12, 4, "#d9e0f0");
+    line("M-8-28v36", "#ffffff66", 3); g.restore(); hand(rx, ry + 2);
+    g.restore();
+
+    // chip bucket
+    g.save(); g.translate(0, -jump * .35);
+    [[86, 328, -.6], [103, 320, .3], [120, 327, 1], [94, 334, .9], [112, 333, -.2]].forEach(c => chip(c[0], c[1], c[2], 1.1));
+    const tub = new Path2D("M72 334H134L125 394Q103 402 81 394Z"); g.save(); g.fillStyle = "#fff"; g.fill(tub); g.clip(tub); for (let x = 70; x < 136; x += 20) box(x, 330, 10, 76, 0, "#ff4f5e"); g.restore();
+    oval(103, 364, 22, 12, INK); g.fillStyle = "#ffd95a"; g.font = "700 11px 'Plus Jakarta Sans',sans-serif"; g.textAlign = "center"; g.fillText("CHIPS", 103, 368);
+    box(70, 331, 66, 8, 4, "#fff"); g.restore();
+
+    // laptop, seen from behind
+    box(150, 340, 116, 66, 9, grad(150, 340, 266, 406, "#423a74", "#1b1640")); line("M157 342h102", "#a99cff", 2);
+    oval(208, 372, 13, 13, "#fff"); shape("M200 378v-8q0-9 8-9t8 9v8l-4-3-4 3-4-3z", INK);
+    box(138, 404, 140, 9, 4, "#6b62a8");
+
+    // light from the film
+    const [r, gr, b, a] = lightAt(t), flick = 1 + Math.sin(clock * 13) * .05 + Math.sin(clock * 7.3) * .05;
+    g.globalCompositeOperation = "screen"; glow(208, 340, 250, `${r | 0},${gr | 0},${b | 0}`, a * flick); g.globalCompositeOperation = "source-over";
+
+    // flying chips
+    const f = t - 8.62;
+    if (f > 0 && f < 1.8) for (let i = 0; i < 16; i++) {
+      const vx = ((i * 73) % 260) - 130, vy = -190 - (i * 47) % 190;
+      g.globalAlpha = 1 - ease(1.2, 1.8, f); chip(108 + vx * f, 320 + vy * f + 240 * f * f, f * (i % 2 ? 9 : -7) + i, 1); g.globalAlpha = 1;
+    }
+    // reaction words
+    const word = (str, x, y, a, sz, c, r) => { if (a <= 0) return; g.save(); g.globalAlpha = a; g.translate(x, y); g.rotate(r); g.scale(.6 + .4 * a, .6 + .4 * a); g.font = `700 ${sz}px 'Plus Jakarta Sans',sans-serif`; g.textAlign = "center"; g.lineWidth = 6; g.lineJoin = "round"; g.strokeStyle = INK; g.strokeText(str, 0, 0); g.fillStyle = c; g.fillText(str, 0, 0); g.restore(); };
+    word("crunch!", 112, 186, ease(1.95, 2.15, t) * (1 - ease(2.8, 3.1, t)), 20, "#ffd95a", -.18);
+    word("aahh…", 286, 176, ease(6, 6.25, t) * (1 - ease(6.7, 7, t)), 20, "#8ff2ff", .14);
+    word("BOO!", 312, 150, ease(8.65, 8.85, t) * (1 - ease(9.5, 9.8, t)), 34, "#fff", .16);
+    word("haha!", 96, 160, laugh, 24, "#ffd95a", -.14);
+    g.restore();
+    // edge vignette
+    const v = g.createRadialGradient(W / 2, avail * .6, avail * .3, W / 2, avail * .6, avail * .95); v.addColorStop(0, "#0000"); v.addColorStop(1, `rgba(8,4,24,${.45 + tense * .3})`); g.fillStyle = v; g.fillRect(0, 0, W, H);
+  }
+
+  const start = performance.now();
+  let drawn = false;
+  const frame = now => {
+    if (!cv.isConnected) return;
+    draw(Math.max(0, now - start) / 1000); drawn = true;
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+const V = {
+ welcome: () => `<div class="hello"><canvas class="art" role="img" aria-label="A student on a beanbag watching a movie, eating chips and sipping a cold drink, until Boo jumps out"></canvas><div class="sheet"><h1>Where cravings go die.</h1><p>Snacks and cold drinks at your room, all night.</p><button class="btn" data-go="home">Get Started</button></div></div>`,
+ home: () => `<div class="top"><div><small>📍 Location</small><br><b>IIIT Hostels, IIIT Campus</b></div>${cartButton()}</div><label class="search"><span>🔍</span>${input("search", "Search your cravings", 'type="search"')}</label>
+  <h2>Categories</h2><div class="cats">${catButtons()}</div>
+  <div class="banner">${BOO}<span>Late night offer</span><b>Free delivery</b><span>Straight to your room</span><i>🍜</i><i>🥤</i><i>🍫</i></div><div class="ticker"><div>${"⚡ Midnight snacks 🍟 Chilled cans 🚀 Room delivery 🌙 Open all night ".repeat(2)}</div></div><h2>Hot Deals <span class="fire">🔥</span></h2><div id="grid">${grid(shown())}</div>`,
+ cart: () => head("My Cart") + (inCart().length ? inCart().map(id => { const i = item(id); return `<div class="row"><span class="pic">${i[1]}</span><div>${i[2]}<br>${priceTag(id)}<span class="step"><button data-dec="${id}" aria-label="Remove one">−</button>${cart[id]}<button data-add="${id}" aria-label="Add one">+</button></span></div></div>`; }).join("") + sum() + '<button class="btn" data-go="checkout">Go To Checkout</button>' : "<p>Your cart is empty.</p>"),
+ checkout: () => `${head("Checkout")}<h2>Delivery Address</h2>${input("name", "Your name")}${input("room", "Hostel and room number")}${input("phone", "10-digit phone", 'inputmode="numeric" maxlength="10"')}
+  <h2>Payment Method: UPI (any app)</h2>${payBlock()}${input("utr", "12-digit UTR (enter after paying)", 'inputmode="numeric" maxlength="12"')}<h2>Order Summary</h2>${sum()}<p role="status" style="color:var(--p)">${msg}</p><button class="btn" data-act="place">Place Order</button>`,
+ done: () => `<div class="full"><div style="font-size:5rem">✅</div><h2>Congratulations!</h2><p>Order received. We will deliver once your payment is verified.</p>${waButton()}<button class="btn" data-go="home">Order more</button></div>`
+};
+let lastView = "", lastTotal = 0;
+function count(to) {
+  const el = $("amt"), from = lastTotal, start = performance.now();
+  lastTotal = to;
+  if (!el) return;
+  const tick = now => { const p = Math.max(0, Math.min((now - start) / 600, 1)); el.textContent = "₹" + Math.round(from + (to - from) * p); if (p < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+function confetti() {
+  for (let i = 0; i < 60; i++) {
+    const c = document.createElement("i"); c.className = "bit";
+    c.style.cssText = `left:${Math.random() * 100}%;background:hsl(${Math.random() * 360} 90% 60%);animation-delay:${Math.random() * .6}s`;
+    document.body.append(c); setTimeout(() => c.remove(), 3200);
+  }
+}
+const seen = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) { e.target.classList.remove("rev"); seen.unobserve(e.target); } }), { threshold: .15 });
+function reveal() { document.querySelectorAll("#grid .card").forEach((c, i) => { c.classList.add("rev"); c.style.transitionDelay = (i % 2) * .1 + "s"; seen.observe(c); setTimeout(() => c.style.transitionDelay = "", 900); }); }
+const HINTS = ["Search your cravings", "Try “Maggi”", "Try “Coca-Cola”", "Try “Kurkure”"];
+let hint = 0;
+setInterval(() => { const s = $("search"); if (s) s.placeholder = HINTS[hint = (hint + 1) % HINTS.length]; }, 2200);
+function render() {
+  const changed = view !== lastView;
+  $("app").className = changed ? "enter" : "";
+  if (changed) lastTotal = 0;
+  $("app").innerHTML = V[view]();
+  paintFaces();
+  if (view === "welcome") movieNight(document.querySelector("canvas.art"));
+  reveal();
+  count(total());
+  if (changed && view === "done") confetti();
+  lastView = view;
+}
+document.addEventListener("input", e => {
+  if (e.target.id === "search") { query = e.target.value; $("grid").innerHTML = grid(shown()); reveal(); }
+  form[e.target.id] = e.target.value;
+});
+// the UPI link opens the phone's UPI apps; if the page never loses focus, nothing opened
+document.addEventListener("click", e => {
+  if (!e.target.closest(".paylink")) return;
+  let left = false;
+  const gone = () => left = true;
+  addEventListener("blur", gone, { once: true });
+  document.addEventListener("visibilitychange", gone, { once: true });
+  setTimeout(() => { removeEventListener("blur", gone); document.removeEventListener("visibilitychange", gone); if (!left) showUpi(); }, 2000);
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const d = b.dataset, before = view;
+  if (d.add) tone([520, 880]);
+  else if (d.dec) tone([440, 300]);
+  else if (d.cat) tone([660], "triangle");
+  else if (d.go === "cart") tone([587, 784], "triangle");
+  else if (d.act !== "place") tone([420]);
+  if (d.go) { view = d.go; msg = ""; scrollTo(0, 0); }
+  if (d.cat) cat = cat === d.cat ? "All" : d.cat;
+  if (d.save) { saved = saved.includes(d.save) ? saved.filter(x => x !== d.save) : [...saved, d.save]; keep("saved", saved); }
+  if (d.add && (cart[d.add] || 0) < stock[d.add]) { cart[d.add] = (cart[d.add] || 0) + 1; }
+  if (d.dec) cart[d.dec]--;
+  if (d.act === "showupi") { showUpi(); return; }
+  if (d.act === "copy") {
+    navigator.clipboard?.writeText(UPI_ID).then(() => { msg = "UPI ID copied."; render(); }, () => { msg = "Press and hold the UPI ID to copy it."; render(); });
+  }
+  if (d.act === "place") {
+    const ok = form.name?.trim() && form.room?.trim() && /^\d{10}$/.test(form.phone) && /^\d{12}$/.test(form.utr);
+    if (!inCart().length) msg = "Your cart is empty.";
+    else if (!ok) msg = "Enter your name, room, 10-digit phone number and 12-digit UTR.";
+    else if (SHEET_URL) { placeOnline(); return; }
+    else {
+      lastOrder = orderText();
+      orders.unshift({ items: inCart().map(id => `${cart[id]} × ${item(id)[2]}`).join(", "), total: total(), room: form.room.replace(/</g, "") });
+      inCart().forEach(id => stock[id] -= cart[id]);
+      cart = {}; form.utr = ""; keep("stock", stock); keep("orders", orders); view = "done"; scrollTo(0, 0);
+    }
+  }
+  if (d.act === "reset") { stock = fresh(); orders = []; saved = []; cart = {}; keep("stock", stock); keep("orders", orders); keep("saved", saved); }
+  if (d.act === "place") tone(view === "done" && before !== "done" ? [523, 659, 784, 1047] : [220, 180], "triangle");
+  const id = d.add || d.dec, box = id && view === "home" && b.closest(".card");
+  if (box) {
+    box.querySelector(".buy").innerHTML = priceTag(id) + qty(id);
+    box.classList.toggle("picked", cart[id] > 0);
+    box.querySelector(".pic").animate([{ transform: "scale(1)" }, { transform: "scale(1.07) rotate(-3deg)" }, { transform: "scale(1)" }], 350);
+    document.querySelector(".cartbtn").outerHTML = cartButton();
+  } else if (!d.cat) render();
+  else {
+    document.querySelectorAll("[data-cat]").forEach(c => c.classList.toggle("on", c.dataset.cat === cat));
+    $("grid").innerHTML = grid(shown()); reveal();
+  }
+  const target = d.add || d.dec ? ".cartbtn b" : "";
+  if (target) document.querySelector(target)?.classList.add("pop");
+});
+// ---- Google Sheet sync ----
+function applyItems(list) {
+  const next = JSON.stringify(list.map(i => [i.id, i.emoji, i.name, i.price, i.stock, i.category, i.mrp]));
+  if (next === snapshot) return;
+  snapshot = next;
+  ITEMS.splice(0, ITEMS.length, ...list.map(i => [i.id, i.emoji, i.name, i.price, i.stock, i.mrp]));
+  stock = Object.fromEntries(list.map(i => [i.id, i.stock]));
+  list.forEach(i => CAT[i.id] = i.category);
+  const icons = { Drinks: "🥤", Chips: "🥔", Noodles: "🍜", Sweets: "🍫" };
+  CATS.splice(0, CATS.length, ...[...new Set(list.map(i => i.category))].map(c => [c, icons[c] || list.find(i => i.category === c).emoji]));
+  if (cat !== "All" && !CATS.some(c => c[0] === cat)) cat = "All";
+  // never keep more in the cart than the sheet has
+  Object.keys(cart).forEach(id => {
+    const left = stock[id] || 0;
+    if (cart[id] > left) { msg = "Stock changed, so your cart was updated."; if (left) cart[id] = left; else delete cart[id]; }
+  });
+  // refresh only what shows stock, without restarting the welcome animation or interrupting typing
+  if (view === "home" && $("grid")) {
+    document.querySelector(".cats").innerHTML = catButtons();
+    $("grid").innerHTML = grid(shown());
+    document.querySelector(".cartbtn").outerHTML = cartButton();
+  } else if ((view === "cart" || view === "checkout") && document.activeElement?.tagName !== "INPUT") render();
+}
+async function sync() {
+  if (!SHEET_URL || busy || unconfirmed || document.hidden) return;
+  try {
+    const data = await (await fetch(SHEET_URL, { cache: "no-store" })).json();
+    if (data.ok && !busy && !unconfirmed) applyItems(data.items);
+  } catch (e) {} // offline: keep showing the last known stock
+}
+async function placeOnline() {
+  if (busy) return;
+  busy = true; msg = "Placing your order…"; render();
+  const text = orderText();
+  try {
+    const body = JSON.stringify({ name: form.name, room: form.room, phone: form.phone, utr: form.utr, cart: Object.fromEntries(inCart().map(id => [id, cart[id]])), total: total() });
+    const data = await (await fetch(SHEET_URL, { method: "POST", body })).json();
+    busy = unconfirmed = false;
+    if (data.ok) {
+      lastOrder = text; cart = {}; form.utr = ""; msg = ""; view = "done"; scrollTo(0, 0);
+      applyItems(data.items); tone([523, 659, 784, 1047], "triangle");
+    } else {
+      if (data.items) applyItems(data.items);
+      msg = data.error; tone([220, 180], "triangle");
+    }
+  } catch (e) {
+    busy = false; unconfirmed = true; msg = "Couldn’t confirm the order. Check your internet and tap Place Order again.";
+  }
+  render();
+}
+setInterval(sync, 10000);
+document.addEventListener("visibilitychange", sync);
+sync();
+render();
+$("splash").innerHTML = BRAND + '<p class="tag">Summoning your snacks…</p><div class="load"><i></i></div>';
+paintFaces();
+setTimeout(() => { $("splash").classList.add("hide"); lastView = ""; render(); }, 3000);
+</script>
+</body>
+</html>
