@@ -171,7 +171,10 @@ a.walink{background:#0b7a55;animation:none}
 .upibox button{background:var(--p);color:#fff;border-radius:10px;padding:8px 18px;font-weight:700}
 .pic{position:relative;isolation:isolate}
 .pic img{position:absolute;inset:0;width:100%;height:100%;padding:7%;object-fit:contain;mix-blend-mode:multiply}
-.credit{margin:28px 0 0;text-align:center;font-size:.75rem;color:var(--mute)}.credit a{color:inherit}
+.floatcart{position:fixed;z-index:4;right:max(18px,calc(50% - 197px));bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;min-width:62px;height:62px;padding:0 17px;justify-content:center;border-radius:31px;background:linear-gradient(120deg,#4a2be8,#b02ee8);color:#fff;font-size:1.6rem;font-weight:700;box-shadow:0 10px 26px #4a2be880}
+.floatcart span{font-size:1.05rem}
+.floatcart b{position:absolute;top:-4px;right:-2px;min-width:24px;padding:0 6px;border-radius:12px;background:#ffd95a;color:#1d1145;font-size:.85rem;line-height:24px;text-align:center}
+.credit{margin:28px 0 76px;text-align:center;font-size:.75rem;color:var(--mute)}.credit a{color:inherit}
 .card.sold{background:#f7f7f9}
 .card.sold .pic{background:#ececf1;color:#0006;filter:grayscale(1)}
 .card.sold .pic em{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:5px 10px;border-radius:8px;background:#25252b;color:#fff;font:700 .75rem 'Plus Jakarta Sans',sans-serif;white-space:nowrap}
@@ -271,6 +274,8 @@ const paintFaces = () => document.querySelectorAll(".boo .face").forEach(f => f.
 setInterval(() => { mood = (mood + 1) % FACES.length; paintFaces(); }, 900);
 const BRAND = BOO + `<div class="word" aria-label="Craveyard">${[..."Craveyard"].map((c, i) => `<span style="--i:${i}">${c}</span>`).join("")}</div>` + Array.from({length: 24}, (_, i) => `<i class="spark" style="left:${(i * 41) % 100}%;top:${(i * 23) % 80}%;animation-delay:${(i % 7) * .3}s"></i>`).join("");
 const cartButton = () => { const n = inCart().length; return `<button class="cartbtn" data-go="cart" aria-label="Cart, ${n} items">🛒${n ? `<b>${n}</b>` : ""}</button>`; };
+const floatCart = () => { const n = inCart().length; return `<button class="floatcart" data-go="cart" aria-label="Open cart, ${n} items, ₹${total()}">🛒${n ? `<span>₹${total()}</span><b>${n}</b>` : ""}</button>`; };
+const refreshCart = () => { document.querySelector(".cartbtn").outerHTML = cartButton(); document.querySelector(".floatcart").outerHTML = floatCart(); };
 let audio;
 function tone(notes, type = "sine") {
   try {
@@ -468,7 +473,7 @@ const V = {
  welcome: () => `<div class="hello"><canvas class="art" role="img" aria-label="A student on a beanbag watching a movie, eating chips and sipping a cold drink, until Boo jumps out"></canvas><div class="sheet"><h1>Where cravings go die.</h1><p>Snacks and cold drinks at your room, all night.</p><button class="btn" data-go="home">Get Started</button></div></div>`,
  home: () => `<div class="top"><div><small>📍 Location</small><br><b>IIIT Hostels, IIIT Campus</b></div>${cartButton()}</div><label class="search"><span>🔍</span>${input("search", "Search your cravings", 'type="search"')}</label>
   <h2>Categories</h2><div class="cats">${catButtons()}</div>
-  <div class="banner">${BOO}<span>Late night offer</span><b>Free delivery</b><span>Straight to your room</span><i>🍜</i><i>🥤</i><i>🍫</i></div><div class="ticker"><div>${"⚡ Midnight snacks 🍟 Chilled cans 🚀 Room delivery 🌙 Open all night ".repeat(2)}</div></div><h2>Hot Deals <span class="fire">🔥</span></h2><div id="grid">${grid(shown())}</div><p class="credit">Photos: <a href="images/CREDITS.txt" target="_blank" rel="noopener">Open Food Facts contributors, CC BY-SA</a></p>`,
+  <div class="banner">${BOO}<span>Late night offer</span><b>Free delivery</b><span>Straight to your room</span><i>🍜</i><i>🥤</i><i>🍫</i></div><div class="ticker"><div>${"⚡ Midnight snacks 🍟 Chilled cans 🚀 Room delivery 🌙 Open all night ".repeat(2)}</div></div><h2>Hot Deals <span class="fire">🔥</span></h2><div id="grid">${grid(shown())}</div><p class="credit">Photos: <a href="images/CREDITS.txt" target="_blank" rel="noopener">Open Food Facts contributors, CC BY-SA</a></p>${floatCart()}`,
  cart: () => head("My Cart") + (inCart().length ? inCart().map(id => { const i = item(id); return `<div class="row"><span class="pic">${pic(i)}</span><div>${i[2]}<br>${priceTag(id)}<span class="step"><button data-dec="${id}" aria-label="Remove one">−</button>${cart[id]}<button data-add="${id}" aria-label="Add one">+</button></span></div></div>`; }).join("") + sum() + '<button class="btn" data-go="checkout">Go To Checkout</button>' : "<p>Your cart is empty.</p>"),
  checkout: () => `${head("Checkout")}<h2>Delivery Address</h2>${input("name", "Your name")}${input("room", "Hostel and room number")}${input("phone", "10-digit phone", 'inputmode="numeric" maxlength="10"')}
   <h2>Payment Method: UPI (any app)</h2>${payBlock()}${input("utr", "12-digit UTR (enter after paying)", 'inputmode="numeric" maxlength="12"')}<h2>Order Summary</h2>${sum()}<p role="status" style="color:var(--p)">${msg}</p><button class="btn" data-act="place">Place Order</button>`,
@@ -555,14 +560,14 @@ document.addEventListener("click", e => {
     box.querySelector(".buy").innerHTML = priceTag(id) + qty(id);
     box.classList.toggle("picked", cart[id] > 0);
     box.querySelector(".pic").animate([{ transform: "scale(1)" }, { transform: "scale(1.07) rotate(-3deg)" }, { transform: "scale(1)" }], 350);
-    document.querySelector(".cartbtn").outerHTML = cartButton();
+    refreshCart();
   } else if (!d.cat) render();
   else {
     document.querySelectorAll("[data-cat]").forEach(c => c.classList.toggle("on", c.dataset.cat === cat));
     $("grid").innerHTML = grid(shown()); reveal();
   }
-  const target = d.add || d.dec ? ".cartbtn b" : "";
-  if (target) document.querySelector(target)?.classList.add("pop");
+  const target = d.add || d.dec ? ".cartbtn b, .floatcart b" : "";
+  if (target) document.querySelectorAll(target).forEach(b => b.classList.add("pop"));
 });
 // ---- Google Sheet sync ----
 function applyItems(list) {
@@ -584,7 +589,7 @@ function applyItems(list) {
   if (view === "home" && $("grid")) {
     document.querySelector(".cats").innerHTML = catButtons();
     $("grid").innerHTML = grid(shown());
-    document.querySelector(".cartbtn").outerHTML = cartButton();
+    refreshCart();
   } else if ((view === "cart" || view === "checkout") && document.activeElement?.tagName !== "INPUT") render();
 }
 async function sync() {
