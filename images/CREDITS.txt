@@ -1,20 +1,35 @@
 Product photos
 
-Photos by Open Food Facts contributors (https://openfoodfacts.org), licensed under
+The photos listed with a link are by Open Food Facts contributors (https://openfoodfacts.org), licensed under
 Creative Commons Attribution-ShareAlike 3.0: https://creativecommons.org/licenses/by-sa/3.0/
 Changes made: backgrounds removed and images cropped. The edited photos are shared under the same licence.
 Brand names and pack designs belong to their owners.
 
 coke.jpg: https://world.openfoodfacts.org/product/8901764011252
+dietcoke.jpg: https://world.openfoodfacts.org/product/8901764061257
 thums.jpg: https://world.openfoodfacts.org/product/8901764041112
-sprite.jpg: https://world.openfoodfacts.org/product/8901764031250
-frooti.jpg: https://world.openfoodfacts.org/product/8902579000370
-redbull.jpg: https://world.openfoodfacts.org/product/9002490205973
-lays.jpg: https://world.openfoodfacts.org/product/8901491001069
-kurkure.jpg: https://world.openfoodfacts.org/product/8901491001168
-maggi.jpg: https://world.openfoodfacts.org/product/8901058844757
-oreo.jpg: https://world.openfoodfacts.org/product/6111031005576
-dairy.jpg: https://world.openfoodfacts.org/product/7622202329494
+limca.jpg: https://world.openfoodfacts.org/product/8901764051258
+pepsi.jpg: https://world.openfoodfacts.org/product/4062139017416
 sevenup.jpg: https://world.openfoodfacts.org/product/4803925033124
-kitkat.jpg: https://world.openfoodfacts.org/product/8901058904741
-popcorn.jpg: https://world.openfoodfacts.org/product/8901512540201
+dew.jpg: https://world.openfoodfacts.org/product/0012000803703
+frooti.jpg: https://world.openfoodfacts.org/product/8902579000370
+pbmango.jpg: https://world.openfoodfacts.org/product/8908001705448
+pbjamun.jpg: https://world.openfoodfacts.org/product/8908001705127
+tropguava.jpg: https://world.openfoodfacts.org/product/8902080013265
+troporange.jpg: https://world.openfoodfacts.org/product/8902080011438
+coffee.jpg: https://world.openfoodfacts.org/product/8902979005326
+boost.jpg: https://world.openfoodfacts.org/product/8909106061439
+cavinlassi.jpg: https://world.openfoodfacts.org/product/8902979051071
+roselassi.jpg: https://world.openfoodfacts.org/product/8901262200189
+sofit.jpg: https://world.openfoodfacts.org/product/8901071732796
+tychilli.jpg: https://world.openfoodfacts.org/product/8906090573177
+nachos.jpg: https://world.openfoodfacts.org/product/8906082572072
+brbchips.jpg: https://world.openfoodfacts.org/product/8906117090359
+bhujia.jpg: https://world.openfoodfacts.org/product/8904004400755
+khatta.jpg: https://world.openfoodfacts.org/product/8904004401189
+peanuts.jpg: https://world.openfoodfacts.org/product/8904004404661
+caramel.jpg: https://world.openfoodfacts.org/product/8908005312567
+mksalt.jpg: https://world.openfoodfacts.org/product/8906084415346
+chocos.jpg: https://world.openfoodfacts.org/product/8901499008275
+
+Photographed by the shop: pbpom.jpg, realapple.jpg, vanshake.jpg, strshake.jpg, buttermilk.jpg, tymasala.jpg, madmix.jpg, bananachips.jpg, murukku.jpg, boondi.jpg, popcorn.jpg, mkcream.jpg, mkpudina.jpg, gobbles.jpg

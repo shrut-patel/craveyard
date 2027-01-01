@@ -171,9 +171,14 @@ a.walink{background:#0b7a55;animation:none}
 .upibox button{background:var(--p);color:#fff;border-radius:10px;padding:8px 18px;font-weight:700}
 .pic{position:relative;isolation:isolate}
 .pic img{position:absolute;inset:0;width:100%;height:100%;padding:7%;object-fit:contain;mix-blend-mode:multiply}
-.floatcart{position:fixed;z-index:4;right:max(18px,calc(50% - 197px));bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;min-width:62px;height:62px;padding:0 17px;justify-content:center;border-radius:31px;background:linear-gradient(120deg,#4a2be8,#b02ee8);color:#fff;font-size:1.6rem;font-weight:700;box-shadow:0 10px 26px #4a2be880}
-.floatcart span{font-size:1.05rem}
-.floatcart b{position:absolute;top:-4px;right:-2px;min-width:24px;padding:0 6px;border-radius:12px;background:#ffd95a;color:#1d1145;font-size:.85rem;line-height:24px;text-align:center}
+html{scroll-padding:80px 0 100px}
+.floatcart{position:fixed;z-index:4;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 22px #1d114518;padding:10px 20px calc(10px + env(safe-area-inset-bottom,0px))}
+.floatcart div{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:390px;margin:auto}
+.floatcart span{color:var(--mute);font-size:.85rem;line-height:1.25}
+.floatcart strong{display:block;color:var(--ink);font-size:1.35rem}
+.floatcart button{position:relative;flex:none;width:62%;height:64px;border-radius:20px;background:linear-gradient(120deg,#4a2be8,#b02ee8);color:#fff;font-size:1.15rem;font-weight:700;box-shadow:0 8px 20px #4a2be860}
+.floatcart i{font-style:normal;font-size:1.7rem;vertical-align:-4px;margin-right:8px}
+.floatcart b{position:absolute;top:-6px;right:-4px;min-width:26px;padding:0 6px;border-radius:13px;background:#ffd95a;color:#1d1145;font-size:.9rem;line-height:26px;text-align:center}
 .credit{margin:28px 0 76px;text-align:center;font-size:.75rem;color:var(--mute)}.credit a{color:inherit}
 .card.sold{background:#f7f7f9}
 .card.sold .pic{background:#ececf1;color:#0006;filter:grayscale(1)}
@@ -191,25 +196,52 @@ const UPI_ID = "shrutpatel3337@axl";
 const STORE = "Craveyard";
 const WHATSAPP = "";              // your 10-digit WhatsApp number
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbxH_pYiz1nqtW_qOyQt0lw1JqG21wF08nNGRu7XK2ANXi18I-yxaEiT7536KOGdwmMk/exec"; // Apps Script web app for the Google Sheet
+// shown until the Google Sheet loads; the sheet is what counts
 const ITEMS = [
- ["coke","🥤","Coca-Cola can 300 ml",40,8,45],
- ["thums","🥤","Thums Up can 300 ml",40,10,45],
- ["sprite","🍋","Sprite can 300 ml",40,6,45],
- ["frooti","🥭","Frooti",20,12,25],
- ["redbull","⚡","Red Bull 250 ml",125,4,135],
- ["lays","🥔","Lay’s chips",20,15,25],
- ["kurkure","🌶️","Kurkure",20,15,25],
- ["maggi","🍜","Maggi cup noodles",50,7,60],
- ["oreo","🍪","Oreo biscuits",35,9,40],
- ["dairy","🍫","Dairy Milk",50,8,55],
- // sample sold-out products (stock 0)
- ["sevenup","🍋","7Up can 300 ml",40,0,45],
- ["kitkat","🍫","KitKat",25,0,30],
- ["popcorn","🍿","Act II popcorn",30,0,35]
+ ["coke","🥤","Coca-Cola can 300 ml",40,0,40],
+ ["dietcoke","🥤","Diet Coke can 300 ml",40,0,40],
+ ["thums","🥤","Thums Up can 300 ml",40,0,40],
+ ["limca","🍋","Limca can 300 ml",40,0,40],
+ ["pepsi","🥤","Pepsi can 300 ml",40,0,40],
+ ["sevenup","🍋","7Up can 300 ml",40,0,40],
+ ["dew","⚡","Mountain Dew can 300 ml",40,0,40],
+ ["frooti","🥭","Frooti",10,0,10],
+ ["pbmango","🥭","Paper Boat Mango",40,0,40],
+ ["pbjamun","🍇","Paper Boat Jamun",55,0,55],
+ ["pbpom","🍎","Paper Boat Pomegranate",50,0,50],
+ ["tropguava","🍐","Tropicana Guava",20,0,20],
+ ["troporange","🍊","Tropicana Orange",20,0,20],
+ ["realapple","🍎","Real Activ Apple juice",30,0,30],
+ ["coffee","☕","Cavin’s Cold Coffee",45,0,45],
+ ["boost","🥛","Boost Milkshake",30,0,30],
+ ["vanshake","🍦","Vanilla Milkshake",35,0,35],
+ ["strshake","🍓","Strawberry Milkshake",35,0,35],
+ ["cavinlassi","🥛","Cavin’s Lassi",25,0,25],
+ ["roselassi","🌹","Amul Rose Lassi",25,0,25],
+ ["buttermilk","🥛","Amul Premium Buttermilk",15,0,15],
+ ["sofit","🌱","Sofit Soya drink",40,0,40],
+ ["tymasala","🥔","Too Yumm Chips Indian Masala",20,0,20],
+ ["tychilli","🌶️","Too Yumm Chips Kashmiri Chilli",20,0,20],
+ ["nachos","🧀","Cornitos Nachos Cheese and Herbs",60,0,60],
+ ["brbchips","🥔","BRB Popped Chips Pasta Cheese",40,0,40],
+ ["madmix","🌶️","MadMix Millet Puffs Flamin Fun",50,0,50],
+ ["bananachips","🍌","WellBe Banana Chips",84,0,84],
+ ["bhujia","🥨","Haldiram’s Aloo Bhujia",10,0,10],
+ ["khatta","🥨","Haldiram’s Khatta Meetha",10,0,10],
+ ["peanuts","🥜","Haldiram’s Salted Peanuts",10,0,10],
+ ["murukku","🥨","WellBe Achari Murukku",20,0,20],
+ ["boondi","🥨","WellBe Masala Boondi",20,0,20],
+ ["popcorn","🍿","Act II Simply Salted Popcorn",20,0,20],
+ ["caramel","🍿","4700BC Caramel Popcorn",60,0,60],
+ ["mkcream","🍿","MOM Makhana Cream n Onion",50,0,50],
+ ["mksalt","🍿","MOM Makhana Salt and Pepper",50,0,50],
+ ["mkpudina","🌿","MOM Makhana Pudina",50,0,50],
+ ["chocos","🍫","Kellogg’s Chocos",10,0,10],
+ ["gobbles","🍰","Britannia Gobbles Cake",25,0,25]
 ];
 const $ = id => document.getElementById(id);
-const CAT = {coke:"Drinks",thums:"Drinks",sprite:"Drinks",frooti:"Drinks",redbull:"Drinks",lays:"Chips",kurkure:"Chips",maggi:"Noodles",oreo:"Sweets",dairy:"Sweets",sevenup:"Drinks",kitkat:"Sweets",popcorn:"Chips"};
-const CATS = [["Drinks","🥤"],["Chips","🥔"],["Noodles","🍜"],["Sweets","🍫"]];
+const CAT = {coke:"Cold drinks",dietcoke:"Cold drinks",thums:"Cold drinks",limca:"Cold drinks",pepsi:"Cold drinks",sevenup:"Cold drinks",dew:"Cold drinks",frooti:"Juices",pbmango:"Juices",pbjamun:"Juices",pbpom:"Juices",tropguava:"Juices",troporange:"Juices",realapple:"Juices",coffee:"Dairy",boost:"Dairy",vanshake:"Dairy",strshake:"Dairy",cavinlassi:"Dairy",roselassi:"Dairy",buttermilk:"Dairy",sofit:"Dairy",tymasala:"Chips",tychilli:"Chips",nachos:"Chips",brbchips:"Chips",madmix:"Chips",bananachips:"Chips",bhujia:"Namkeen",khatta:"Namkeen",peanuts:"Namkeen",murukku:"Namkeen",boondi:"Namkeen",popcorn:"Popcorn",caramel:"Popcorn",mkcream:"Popcorn",mksalt:"Popcorn",mkpudina:"Popcorn",chocos:"Sweets",gobbles:"Sweets"};
+const CATS = [["Cold drinks","🥤"],["Juices","🧃"],["Dairy","🥛"],["Chips","🥔"],["Namkeen","🥨"],["Popcorn","🍿"],["Sweets","🍫"]];
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
 const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 const fresh = () => Object.fromEntries(ITEMS.map(i => [i[0], i[4]]));
@@ -274,7 +306,7 @@ const paintFaces = () => document.querySelectorAll(".boo .face").forEach(f => f.
 setInterval(() => { mood = (mood + 1) % FACES.length; paintFaces(); }, 900);
 const BRAND = BOO + `<div class="word" aria-label="Craveyard">${[..."Craveyard"].map((c, i) => `<span style="--i:${i}">${c}</span>`).join("")}</div>` + Array.from({length: 24}, (_, i) => `<i class="spark" style="left:${(i * 41) % 100}%;top:${(i * 23) % 80}%;animation-delay:${(i % 7) * .3}s"></i>`).join("");
 const cartButton = () => { const n = inCart().length; return `<button class="cartbtn" data-go="cart" aria-label="Cart, ${n} items">🛒${n ? `<b>${n}</b>` : ""}</button>`; };
-const floatCart = () => { const n = inCart().length; return `<button class="floatcart" data-go="cart" aria-label="Open cart, ${n} items, ₹${total()}">🛒${n ? `<span>₹${total()}</span><b>${n}</b>` : ""}</button>`; };
+const floatCart = () => { const n = inCart().length; return `<div class="floatcart"><div><span>${n ? `Total<strong>₹${total()}</strong>` : "Your cart is empty"}</span><button data-go="cart" aria-label="Open cart, ${n} items, ₹${total()}"><i>🛒</i>View cart${n ? `<b>${n}</b>` : ""}</button></div></div>`; };
 const refreshCart = () => { document.querySelector(".cartbtn").outerHTML = cartButton(); document.querySelector(".floatcart").outerHTML = floatCart(); };
 let audio;
 function tone(notes, type = "sine") {
@@ -496,7 +528,7 @@ function confetti() {
 }
 const seen = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) { e.target.classList.remove("rev"); seen.unobserve(e.target); } }), { threshold: .15 });
 function reveal() { document.querySelectorAll("#grid .card").forEach((c, i) => { c.classList.add("rev"); c.style.transitionDelay = (i % 2) * .1 + "s"; seen.observe(c); setTimeout(() => c.style.transitionDelay = "", 900); }); }
-const HINTS = ["Search your cravings", "Try “Maggi”", "Try “Coca-Cola”", "Try “Kurkure”"];
+const HINTS = ["Search your cravings", "Try “Coca-Cola”", "Try “Makhana”", "Try “Nachos”"];
 let hint = 0;
 setInterval(() => { const s = $("search"); if (s) s.placeholder = HINTS[hint = (hint + 1) % HINTS.length]; }, 2200);
 function render() {
@@ -577,7 +609,7 @@ function applyItems(list) {
   ITEMS.splice(0, ITEMS.length, ...list.map(i => [i.id, i.emoji, i.name, i.price, i.stock, i.mrp]));
   stock = Object.fromEntries(list.map(i => [i.id, i.stock]));
   list.forEach(i => CAT[i.id] = i.category);
-  const icons = { Drinks: "🥤", Chips: "🥔", Noodles: "🍜", Sweets: "🍫" };
+  const icons = {"Cold drinks": "🥤", "Juices": "🧃", "Dairy": "🥛", "Chips": "🥔", "Namkeen": "🥨", "Popcorn": "🍿", "Sweets": "🍫"};
   CATS.splice(0, CATS.length, ...[...new Set(list.map(i => i.category))].map(c => [c, icons[c] || list.find(i => i.category === c).emoji]));
   if (cat !== "All" && !CATS.some(c => c[0] === cat)) cat = "All";
   // never keep more in the cart than the sheet has
